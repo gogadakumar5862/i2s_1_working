@@ -1,0 +1,23 @@
+/{
+    aliases {
+        i2s-tx = &i2s0;
+    };
+};
+
+&pinctrl {
+    i2s_tx_master: i2s_tx_master {
+        group1 {
+            /* Master: generates clocks and sends data */
+            psels = <NRF_PSEL(I2S_SCK_M, 0, 28)>,    /* D1 - Clock output */
+                    <NRF_PSEL(I2S_LRCK_M, 0, 5)>,   /* D2 - Word select output */
+                    <NRF_PSEL(I2S_SDOUT, 0, 4)>;    /* D0 - Data output */
+        };
+    };
+};
+
+&i2s0 {
+    status = "okay";
+    pinctrl-0 = <&i2s_tx_master>;
+    pinctrl-names = "default";
+};
+

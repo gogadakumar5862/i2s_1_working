@@ -1,0 +1,59 @@
+gogada@44MR975L:~/zephyrproject/zephyr/samples/drivers/i2s/i2s_1/rx_slave$ python3 i2s_capture.py
+============================================================
+I2S RX Slave - Audio Capture
+============================================================
+
+Available serial ports:
+  0: /dev/ttyACM0 - USB-DEV
+
+Trying to connect to: /dev/ttyACM0
+✓ Connected to /dev/ttyACM0 @ 115200 baud
+Waiting for Board 2 RX data...
+(Press Ctrl+C to stop)
+
+  Board: ================================================
+  Board: I2S RX SLAVE - Board 2
+  Board: ================================================
+  Board: Connections:
+  Board: Connections:
+  Board: P0.02 (D6) <- Board1 P0.04 (Data)
+  Board: P0.06 (D1) <- Board1 P0.06 (Clock)
+  Board: P0.05 (D2) <- Board1 P0.05 (WS)
+  Board: GND        <- Board1 GND
+  Board: ================================================
+  Board: ✓ I2S device ready
+  Board: ✓ I2S device ready
+  Board: ✓ RX configured (Slave mode)
+  Board: ✓ RX configured (Slave mode)
+  Board: Starting RX... Waiting for TX transmission
+  Board: ✓ RX started - Listening...
+  Board: ✓ RX started - Listening...
+  Board: START
+
+✓ Data stream started!
+
+⚠ Warning: No data for 5 seconds
+
+⚠ Warning: No data for 5 seconds
+  # RX Block 1 complete (256 bytes)
+  # RX Block 2 complete (256 bytes)
+  # RX Block 3 complete (256 bytes)
+  # RX Block 4 complete (256 bytes)
+  # RX Block 5 complete (256 bytes)
+
+✗ Board error: ERROR: RX read failed: -5
+
+============================================================
+Capture summary:
+  Total samples: 640
+  RX blocks: 5
+============================================================
+
+✓ SUCCESS - Saved: loopback_output.wav
+  Duration: 7.3 ms
+  File size: 1280 bytes
+  Blocks: 5
+
+Play audio:
+  aplay loopback_output.wav
+  vlc loopback_output.wav

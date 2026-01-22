@@ -1,0 +1,23 @@
+/{
+    aliases {
+        i2s-rx = &i2s0;
+    };
+};
+
+&pinctrl {
+    i2s_rx_slave: i2s_rx_slave {
+        group1 {
+            /* Slave: receives clocks and data */
+            psels = <NRF_PSEL(I2S_SCK_S, 0, 28)>,    /* D1 - Clock input */
+                    <NRF_PSEL(I2S_LRCK_S, 0, 5)>,   /* D2 - Word select input */
+                    <NRF_PSEL(I2S_SDIN, 0, 2)>;     /* D6 - Data input */
+        };
+    };
+};
+
+&i2s0 {
+    status = "okay";
+    pinctrl-0 = <&i2s_rx_slave>;
+    pinctrl-names = "default";
+};
+
